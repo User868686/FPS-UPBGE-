@@ -1,0 +1,195 @@
+
+# ==================================================
+# M4A1-S - CONFIGURACAO INDIVIDUAL
+# ==================================================
+[ARMS_ANIMATIONS]
+
+# ==========================================
+# M4A1-S
+#  ==========================================
+
+draw = draw_m4_arms, 0, 34
+idle = idle_m4_arms, 0, 2
+shoot = shoot_m4_arms, 0, 8
+reload = reload_m4_arms, 0, 92
+inspect = lookat01_m4_arms, 0, 159
+shoot_empty = shoot_m4_arms, 0, 8
+[WEAPON]
+
+name = M4A1-S
+category = Rifle
+model = vm_m4a1-s.blend
+root = Weapon_Root_M4a1-s
+armature = ref_m4a1s_part1_skeleton
+
+# MODELO E PONTO DE DISPARO
+mesh = ref_m4a1s
+muzzle_point = Muzzle_Point
+
+# SILENCIADOR PERMANENTE
+silencer = true
+
+
+# ==================================================
+# ANIMACOES
+# Formato: action = nome, frame_inicial, frame_final
+# ==================================================
+
+[ANIMATIONS]
+
+idle = anim_idle_sil, 0, 2
+draw = anim_draw_sil, 0, 34
+shoot = anim_shoot1_sil, 0, 8
+reload = anim_reload_sil, 0, 92
+inspect = anim_lookat01_sil, 0, 159
+
+# NAO EXISTE ANIMACAO SHOOT_EMPTY
+# Utilizar a animacao normal de disparo quando vazia.
+shoot_empty = anim_shoot1_sil, 0, 8
+
+
+# ==================================================
+# MUNICACAO
+# ==================================================
+
+[AMMO]
+
+ammo_type = 5.56mm
+magazine_capacity = 20
+starting_ammo = 1
+reserve_ammo = 0
+max_reserve_ammo = 60
+
+
+# ==================================================
+# DISPARO
+# ==================================================
+
+[FIRING]
+
+available_modes = Auto
+default_mode = Auto
+fire_rate = 600
+burst_count = 4
+burst_interval = 0.06
+burst_cooldown = 0.3
+
+
+# ==================================================
+# DANO
+# ==================================================
+
+[DAMAGE]
+
+base_damage = 40
+
+head_multiplier = 3.0
+torso_multiplier = 1.2
+arms_multiplier = 1.0
+legs_multiplier = 1.0
+
+min_distance = 0
+max_distance = 100
+
+min_damage_multiplier = 0.50
+
+
+# ==================================================
+# RECOIL
+# ==================================================
+
+[RECOIL]
+
+recoil_per_shot = 0.45
+max_recoil = 5.0
+
+shot_kick = 0.65
+max_kick = 2.0
+
+recovery_delay = 0.25
+recovery_strength = 55.0
+recovery_damping = 15.0
+
+kick_strength = 120.0
+kick_damping = 17.0
+
+side_kick = 1.5
+max_side_kick = 0.45
+
+side_strength = 100.0
+side_damping = 18.0
+
+max_dt = 0.05
+
+
+# ==================================================
+# PRECISAO E DISPERSAO
+# ==================================================
+
+[ACCURACY]
+
+spread_idle = 0.1
+spread_walk = 0.8
+spread_run = 2.0
+spread_jump = 4.0
+
+spread_per_shot = 0.18
+max_spread = 3.0
+spread_recovery = 2.5
+
+
+# ==================================================
+# SONS
+# ==================================================
+
+[SOUNDS]
+
+# DRAW
+draw_sound_1 = draw.wav, 0
+draw_sound_2 = boltforward.wav, 13
+draw_sound_3 = boltback.wav, 18
+
+# RELOAD
+reload_sound_1 = clipout.wav, 14
+reload_sound_2 = clipin.wav, 41
+reload_sound_3 = cliphit.wav, 60
+
+# DISPARO SILENCIADO
+fire_sound_1 = m4a1-1.wav
+fire_sound_selection = random
+
+# AVISO DE POUCA MUNICACAO
+low_ammo_sound = lowammo_01.wav
+low_ammo_threshold = 5
+
+# CARREGADOR VAZIO
+empty_sound = clipempty_pistol.wav
+
+
+# ==================================================
+# RECARREGAMENTO
+# ==================================================
+
+[RELOAD]
+
+ammo_transfer_frame = 41
+allow_tactical_reload = true
+interruptible = true
+preserve_transferred_ammo = true
+block_fire_during_reload = true
+
+
+# ==================================================
+# COMPORTAMENTO ESPECIAL
+# ==================================================
+
+[BEHAVIOR]
+
+hold_empty_animation_last_frame = false
+empty_animation = shoot_empty
+close_slide_with_reload = false
+
+allow_weapon_switch_during_reload = true
+allow_drop_during_reload = true
+
+penetration_enabled = false
